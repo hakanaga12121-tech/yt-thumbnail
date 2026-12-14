@@ -184,8 +184,9 @@
             const videoId = extractVideoID(url);
 
             if (videoId) {
-                const maxresUrl = "https://youtube.com" + videoId + "/maxresdefault.jpg";
-                const sdUrl = "https://youtube.com" + videoId + "/hqdefault.jpg";
+                const base = "https://ytimg.com" + "/vi/";
+                const maxresUrl = base + videoId + "/maxresdefault.jpg";
+                const sdUrl = base + videoId + "/hqdefault.jpg";
 
                 document.getElementById('maxresImg').src = maxresUrl;
                 document.getElementById('maxresDownload').href = maxresUrl;
