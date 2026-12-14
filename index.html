@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free YouTube Thumbnail Downloader - Download HD & 4K Thumbnails</title>
+    <meta name="description" content="Download high-quality YouTube video thumbnails in HD, Full HD, 4K, and SD formats for free. Just paste the video URL and save instantly.">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            background-color: #ff0000;
+            color: white;
+            width: 100%;
+            text-align: center;
+            padding: 25px 15px;
+            box-sizing: border-box;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .container {
+            max-width: 800px;
+            width: 92%;
+            background: white;
+            margin: 20px 0;
+            padding: 20px;
+            box-sizing: border-box;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .ad-space {
+            background-color: #e9ecef;
+            border: 1px dashed #adb5bd;
+            color: #6c757d;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+        input[type="text"] {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+        }
+        input[type="text"]:focus {
+            border-color: #ff0000;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #cc0000;
+        }
+        .results {
+            display: none;
+            margin-top: 25px;
+        }
+        .thumb-card {
+            margin-bottom: 25px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+        .thumb-card img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .download-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 12px 24px;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .seo-content {
+            text-align: left;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            line-height: 1.6;
+            color: #555;
+            font-size: 15px;
+        }
+        .seo-content h2 {
+            color: #222;
+            font-size: 18px;
+        }
+        footer {
+            margin-bottom: 30px;
+            padding: 0 15px;
+            font-size: 12px;
+            color: #777;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>YouTube Thumbnail Downloader</h1>
+        <p>Grab high-resolution thumbnails from any YouTube video in seconds.</p>
+    </header>
+
+    <div class="container">
+        <div class="ad-space">
+            [GOOGLE ADSENSE TOP BANNER AD CODE HERE]
+        </div>
+
+        <input type="text" id="videoUrl" placeholder="Paste YouTube video URL here...">
+        <button onclick="getThumbnails()">Get Thumbnails</button>
+
+        <div class="results" id="resultsArea">
+            <div class="thumb-card">
+                <h3>Maximum Resolution (HD / 1280x720)</h3>
+                <img id="maxresImg" src="" alt="HD Thumbnail">
+                <br>
+                <a id="maxresDownload" class="download-btn" href="" target="_blank" download>Open & Save Image (HD)</a>
+            </div>
+
+            <div class="ad-space">
+                [GOOGLE ADSENSE MIDDLE AD CODE HERE]
+            </div>
+
+            <div class="thumb-card">
+                <h3>Standard Quality (SD / 640x480)</h3>
+                <img id="sdImg" src="" alt="SD Thumbnail">
+                <br>
+                <a id="sdDownload" class="download-btn" href="" target="_blank" download>Open & Save Image (SD)</a>
+            </div>
+        </div>
+
+        <div class="ad-space">
+            [GOOGLE ADSENSE BOTTOM AD CODE HERE]
+        </div>
+
+        <div class="seo-content">
+            <h2>How to Download YouTube Thumbnails?</h2>
+            <p>1. Copy the link of the YouTube video whose thumbnail you want to save.<br>
+               2. Paste the URL into the input box above and click the <strong>"Get Thumbnails"</strong> button.<br>
+               3. Choose your preferred resolution (HD or SD) and click the green download button to open and save the image to your device.</p>
+
+            <h2>Why Use Our Free Thumbnail Grabber?</h2>
+            <p>Our tool works directly in your browser without requiring any software installation or registration. Whether you are a content creator looking for design inspiration or need a cover image for a presentation, you can extract crisp, high-definition thumbnails instantly.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Disclaimer: This tool is not affiliated with YouTube. All thumbnails belong to their respective owners. | Privacy Policy</p>
+    </footer>
+
+    <script>
+        function extractVideoID(url) {
+            const regExp = /^.*((youtu.be\/)|(v\/)|(\/u\/\w\/)|(embed\/)|(watch\?)|(shorts\/))\??v?=?([^#&?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[8].length == 11) ? match[8] : false;
+        }
+
+        function getThumbnails() {
+            const url = document.getElementById('videoUrl').value;
+            const videoId = extractVideoID(url);
+
+            if (videoId) {
+                const maxresUrl = "https://youtube.com" + videoId + "/maxresdefault.jpg";
+                const sdUrl = "https://youtube.com" + videoId + "/hqdefault.jpg";
+
+                document.getElementById('maxresImg').src = maxresUrl;
+                document.getElementById('maxresDownload').href = maxresUrl;
+
+                document.getElementById('sdImg').src = sdUrl;
+                document.getElementById('sdDownload').href = sdUrl;
+
+                document.getElementById('resultsArea').style.display = 'block';
+            } else {
+                alert('Please enter a valid YouTube video URL!');
+            }
+        }
+    </script>
+
+</body>
+</html>
